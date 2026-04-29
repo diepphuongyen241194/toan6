@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Đề Toán Lớp 2 - Tương tác</title>
+<style>
+body{
+    font-family: Arial;
+    background:#f0f8ff;
+    padding:20px;
+}
+h2{
+    text-align:center;
+    color:#0077cc;
+}
+.question{
+    background:white;
+    padding:15px;
+    margin:10px 0;
+    border-radius:10px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+button{
+    margin-top:10px;
+    padding:10px 15px;
+    background:#28a745;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+.result{
+    font-weight:bold;
+    margin-top:10px;
+}
+input{
+    padding:5px;
+    margin-top:5px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>🎯 ĐỀ TOÁN LỚP 2 (TƯƠNG TÁC)</h2>
+
+<form id="quiz">
+
+<div class="question">
+<p><b>Câu 1:</b> Số 378 m đọc là:</p>
+<input type="radio" name="q1" value="A"> A. Ba trăm bảy tám mét<br>
+<input type="radio" name="q1" value="B"> B. Ba trăm bảy mươi tám mét<br>
+<input type="radio" name="q1" value="C"> C. Ba trăm bảy mươi tám<br>
+</div>
+
+<div class="question">
+<p><b>Câu 2:</b> Số liền trước của số 605 là:</p>
+<input type="radio" name="q2" value="A"> A. 606<br>
+<input type="radio" name="q2" value="B"> B. 604<br>
+<input type="radio" name="q2" value="C"> C. 600<br>
+</div>
+
+<div class="question">
+<p><b>Câu 3:</b> Số đo lớn nhất là:</p>
+<input type="radio" name="q3" value="A"> A. 850 m<br>
+<input type="radio" name="q3" value="B"> B. 1 km<br>
+<input type="radio" name="q3" value="C"> C. 920 m<br>
+</div>
+
+<div class="question">
+<p><b>Câu 5:</b> Tính:</p>
+437 + 256 = <input type="number" id="q5a"><br>
+618 + 174 = <input type="number" id="q5b"><br>
+905 – 328 = <input type="number" id="q5c"><br>
+742 – 65 = <input type="number" id="q5d"><br>
+</div>
+
+<div class="question">
+<p><b>Câu 8:</b> Con mèo cân nặng:</p>
+<input type="number" id="q8"> kg
+</div>
+
+<div class="question">
+<p><b>Câu 9:</b> 24 học sinh chia 4 tổ, mỗi tổ có:</p>
+<input type="number" id="q9"> học sinh
+</div>
+
+<div class="question">
+<p><b>Câu 10:</b> Tổng số sách là:</p>
+<input type="number" id="q10"> quyển
+</div>
+
+<button type="button" onclick="check()">Nộp bài</button>
+
+<p class="result" id="result"></p>
+
+</form>
+
+<script>
+function check(){
+    let score = 0;
+
+    // Trắc nghiệm
+    if(document.querySelector('input[name="q1"]:checked')?.value === "B") score++;
+    if(document.querySelector('input[name="q2"]:checked')?.value === "B") score++;
+    if(document.querySelector('input[name="q3"]:checked')?.value === "B") score++;
+
+    // Tính toán
+    if(document.getElementById("q5a").value == 693) score++;
+    if(document.getElementById("q5b").value == 792) score++;
+    if(document.getElementById("q5c").value == 577) score++;
+    if(document.getElementById("q5d").value == 677) score++;
+
+    // Câu 8 (giả sử đáp án 4kg)
+    if(document.getElementById("q8").value == 4) score++;
+
+    // Câu 9
+    if(document.getElementById("q9").value == 6) score++;
+
+    // Câu 10
+    if(document.getElementById("q10").value == 500) score++;
+
+    document.getElementById("result").innerHTML =
+        "🎉 Bạn được " + score + "/10 điểm";
+}
+</script>
+
+</body>
+</html>
